@@ -1289,18 +1289,6 @@ async function handleApi(req, res, url) {
    uma única vez e abrir a prévia de importação. Nada é gravado em disco
    nem importado sem confirmação do usuário. */
 const sharedFiles = new Map();
-function readRawBody(req, limit) {
-  return new Promise((resolve, reject) => {
-    let size = 0; const chunks = [];
-    req.on('data', (c) => {
-      size += c.length;
-      if (size > limit) { reject(new Error('grande')); req.destroy(); }
-      else chunks.push(c);
-    });
-    req.on('end', () => resolve(Buffer.concat(chunks)));
-    req.on('error', reject);
-  });
-}
 function parseMultipartFile(body, contentType) {
   const match = /boundary=(?:"([^"]+)"|([^;]+))/.exec(contentType || '');
   if (!match) return null;

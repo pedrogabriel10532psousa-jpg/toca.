@@ -2,13 +2,14 @@
 
 > Teu dinheiro mora aqui. O Nico cuida dele.
 
-Sua toca pessoal de organização financeira, pronta para hospedar e instalar
-como app no celular (PWA). Contas num lugar só, gastos separados por categoria,
-gráfico de todos os meses, calendário, importação de extrato, metas com divisão
-por dia, limites por categoria, valores com máscara de banco (0,00) e o **Nico**,
-seu assistente financeiro: ele lança por conversa perguntando o que falta
-(sempre com confirmação), organiza os gastos comparando com meses anteriores
-e conversa com IA gratuita (Groq) quando a chave está configurada.
+Plataforma pessoal de organização financeira com assistente de IA: contas
+manuais e conexão bancária opcional via Open Finance, importação de extrato
+(PDF, CSV e OFX), categorização automática que aprende com o histórico, metas,
+limites por categoria e o **Nico** — um assistente que conversa, organiza o
+dinheiro, lembra do que você contar e vigia suas finanças com cinco agentes
+(Vigia, Arrumador, Sentinela, Missão e Reclamão) que avisam no próprio chat.
+Pronta para hospedar e instalar como app no celular (PWA), com dados guardados
+no seu próprio servidor e nenhuma senha de banco pedida, nunca.
 
 > **Zero dependências:** só precisa do Node.js 18 ou mais novo. Não tem
 > `npm install`, não tem banco de dados externo — os dados ficam num arquivo
