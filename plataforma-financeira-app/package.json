@@ -1,0 +1,14 @@
+{
+  "description": "toca. — organização financeira pessoal com o Nico, assistente de IA (Groq). Zero dependências.",
+  "engines": {
+    "node": ">=18"
+  },
+  "main": "server.js",
+  "name": "plataforma-financeira",
+  "private": true,
+  "scripts": {
+    "dev": "node --watch server.js",
+    "start": "node server.js"
+  },
+  "version": "1.4.0"
+}
