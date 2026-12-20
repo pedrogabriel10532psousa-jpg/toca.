@@ -1,14 +1,15 @@
 {
-  "description": "toca. — organização financeira pessoal com o Nico, assistente de IA (Groq). Zero dependências.",
+  "name": "toca",
+  "version": "1.4.9",
+  "description": "Plataforma pessoal de organização financeira com o Nico, assistente de IA que conversa, organiza seu dinheiro e vigia suas finanças com cinco agentes. Open Finance opcional, importação de extrato, categorização que aprende, metas e limites — PWA instalável, dados no seu servidor, licença MIT.",
+  "license": "MIT",
+  "private": true,
+  "main": "server.js",
   "engines": {
     "node": ">=18"
   },
-  "main": "server.js",
-  "name": "plataforma-financeira",
-  "private": true,
   "scripts": {
     "dev": "node --watch server.js",
     "start": "node server.js"
-  },
-  "version": "1.4.0"
+  }
 }

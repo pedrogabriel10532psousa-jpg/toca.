@@ -253,3 +253,24 @@ nas sugestões nem no resumo enviado ao Groq. Mesmo achado nunca vira dois
 balões e achado duplicado no estado/backup é deduplicado com o estado
 tratado vencendo. Missão aceita troca os botões para Concluir/Dispensar.
 Service worker `toca-shell-v22`.
+
+---
+
+## Licença
+
+MIT — veja o arquivo [`LICENSE`](LICENSE). Você pode usar, copiar, modificar
+e até vender este código, desde que mantenha o aviso de copyright. Sem
+garantia nenhuma. As fontes Inter e Sora têm licenças próprias (OFL), nos
+arquivos `public/fonts/OFL-*.txt`.
+
+## Deploy na Vercel
+
+O pacote já vem adaptado: `api/index.js` expõe o servidor como função e
+`vercel.json` roteia tudo para ela, incluindo os arquivos de `public/`.
+Configure em Settings → Environment Variables: `APP_PASSWORD` (obrigatória)
+e, se quiser o chat com IA, `GROQ_API_KEY`. Depois, redeploy.
+
+**Atenção:** na Vercel o sistema de arquivos é temporário (`/tmp`), então os
+dados gravados podem sumir quando a função reinicia. Para uso sério e
+permanente, rode num servidor com disco (VPS, Render, Railway, Fly.io) ou
+ligue um banco externo. Na Vercel, trate como demonstração.

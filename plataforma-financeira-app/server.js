@@ -14,7 +14,8 @@ const crypto = require('node:crypto');
 const PORT = Number(process.env.PORT || 3000);
 const APP_PASSWORD = process.env.APP_PASSWORD || '';
 const GROQ_API_KEY = process.env.GROQ_API_KEY || '';
-const DATA_DIR = process.env.DATA_DIR || path.join(__dirname, 'data');
+const IS_VERCEL = !!process.env.VERCEL;
+const DATA_DIR = process.env.DATA_DIR || (IS_VERCEL ? '/tmp/toca-data' : path.join(__dirname, 'data'));
 const PUBLIC_DIR = path.join(__dirname, 'public');
 const DATA_FILE = path.join(DATA_DIR, 'dados.json');
 const SESSION_SECRET = process.env.SESSION_SECRET ||
@@ -31,13 +32,15 @@ try {
   if (fs.existsSync(DATA_FILE)) db = { ...db, ...JSON.parse(fs.readFileSync(DATA_FILE, 'utf8')) };
 } catch (e) { console.error('Não consegui ler', DATA_FILE, e.message); }
 let saveTimer = null;
+function saveNow() {
+  const tmp = DATA_FILE + '.tmp';
+  fs.writeFileSync(tmp, JSON.stringify(db, null, 2));
+  fs.renameSync(tmp, DATA_FILE); // troca atômica: nunca deixa arquivo pela metade
+}
 function save() {
+  if (IS_VERCEL) return saveNow(); // função serverless pode congelar: grava já
   clearTimeout(saveTimer);
-  saveTimer = setTimeout(() => {
-    const tmp = DATA_FILE + '.tmp';
-    fs.writeFileSync(tmp, JSON.stringify(db, null, 2));
-    fs.renameSync(tmp, DATA_FILE); // troca atômica: nunca deixa arquivo pela metade
-  }, 50);
+  saveTimer = setTimeout(saveNow, 50);
 }
 const uid = () => crypto.randomUUID();
 
@@ -1356,7 +1359,7 @@ function serveStatic(req, res, url) {
   res.end(fs.readFileSync(file));
 }
 
-const server = http.createServer(async (req, res) => {
+async function handler(req, res) {
   res.setHeader('X-Content-Type-Options', 'nosniff');
   res.setHeader('X-Frame-Options', 'DENY');
   res.setHeader('Referrer-Policy', 'same-origin');
@@ -1370,9 +1373,13 @@ const server = http.createServer(async (req, res) => {
     console.error(e);
     if (!res.headersSent) sendJson(res, 500, { error: 'Erro interno do servidor.' });
   }
-});
+}
+module.exports = handler;
+if (require.main === module) {
+const server = http.createServer(handler);
 server.listen(PORT, () => {
   console.log(`toca. rodando em http://localhost:${PORT}`);
   if (!APP_PASSWORD) console.warn('⚠️  APP_PASSWORD não definida: acesso bloqueado até configurar (veja o README).');
   if (!GROQ_API_KEY) console.warn('ℹ️  GROQ_API_KEY não definida: chat do assistente desativado, resto funciona.');
 });
+}
